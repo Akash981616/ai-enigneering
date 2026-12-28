@@ -6,7 +6,7 @@ readme = "README.md"
 requires-python = ">=3.9"
 dependencies = [
     "langchain>=0.3.30",
-    "langchain-anthropic>=0.3.22",
+    "langchain-groq>=0.3.8",
     "langgraph>=0.6.11",
 ]
 
