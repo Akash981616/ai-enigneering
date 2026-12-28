@@ -15,11 +15,11 @@ public repository.
 This sends a request to Groq:
 
 ```bash
-uv run --env-file .env python -c 'from ai_engineering.agent import model; print(model.invoke("Say hello in one sentence.").content)'
+uv run python -c 'from ai_engineering.agent import run_agent; print(run_agent("Say hello in one sentence."))'
 ```
 
-The model uses `openai/gpt-oss-20b`; `agent.py` also binds the `add`, `multiply`,
-and `divide` tools to it.
+The model uses `openai/gpt-oss-20b` with the `add`, `multiply`, and `divide`
+tools. `uv run dev` starts an interactive agent session.
 
 ## Run
 

@@ -1,18 +1,15 @@
-from langgraph.graph import END, START, MessagesState, StateGraph
-
-
-def mock_llm(state: MessagesState):
-    return {"messages": [{"role": "ai", "content": "hello world"}]}
-
-
 def main() -> None:
-    print("Hello from ai-engineering!")
+    from .agent import run_agent
 
-    graph = StateGraph(MessagesState)
-    graph.add_node(mock_llm)
-    graph.add_edge(START, "mock_llm")
-    graph.add_edge("mock_llm", END)
-    app = graph.compile()
+    print("Groq agent ready. Type 'exit' to quit.")
+    while True:
+        try:
+            prompt = input("You: ").strip()
+        except EOFError:
+            print()
+            break
 
-    result = app.invoke({"messages": [{"role": "user", "content": "hi!"}]})
-    print(result)
+        if prompt.lower() in {"exit", "quit"}:
+            break
+        if prompt:
+            print(f"Agent: {run_agent(prompt)}")
