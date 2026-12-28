@@ -1,0 +1,20 @@
+[project]
+name = "ai-engineering"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "langchain>=0.3.30",
+    "langchain-anthropic>=0.3.22",
+    "langgraph>=0.6.11",
+]
+
+[project.scripts]
+ai-engineering = "ai_engineering:main"
+dev = "ai_engineering:main"
+start = "ai_engineering:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
